@@ -142,3 +142,15 @@ git clone https://github.com/yourusername/budget-tracker.git
 # 2. Open in browser
 cd budget-tracker
 # Double-click index.html (or right-click → open with browser)
+
+```
+⭐ Show Your Support
+If this project helped you or inspired you, give it a ⭐ on GitHub — it means a lot!
+
+And if you build something on top of it, drop a link — always happy to see what people create.
+
+<div align="center">
+Built with ❤️ for people who want to own their data.
+⬆ Back to Top
+
+</div> ```
