@@ -102,7 +102,7 @@ Frameworks like React/Vue add build steps, dependencies, and complexity. For a p
 ## 📸 Screenshots
 
 > _Add your own screenshots here after running the app._
-
+> 
 ### Dashboard
 ![Dashboard](screenshots/dashboard.png)
 _Summary cards + pie chart + recent transactions_
