@@ -1,0 +1,177 @@
+/* ==========================================================================
+   Forms & Settings Styles (forms.css)
+   Clean Input Wrappers, Focus Glows & Category Chips
+   ========================================================================== */
+
+.form {
+  background: var(--card);
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  max-width: 560px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.form-section {
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.form-section:last-of-type {
+  border-bottom: none;
+  margin-bottom: 8px;
+  padding-bottom: 0;
+}
+
+.form-section-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 7px;
+  color: var(--muted);
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+}
+
+/* Input with leading icon inside wrapper */
+.input-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 13px;
+  font-size: 1rem;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.input-icon-wrap input,
+.input-icon-wrap select {
+  padding-left: 40px;
+}
+
+.form .btn-primary {
+  width: 100%;
+  padding: 12px 20px;
+  font-size: 0.98rem;
+  margin-top: 6px;
+}
+
+/* Category Chips */
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 12px 0 16px;
+}
+
+.category-chip {
+  background: var(--primary-soft);
+  color: var(--text);
+  border: 1px solid rgba(59, 130, 246, 0.22);
+  padding: 6px 10px 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.86rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.category-chip:hover {
+  transform: translateY(-1px);
+  border-color: rgba(59, 130, 246, 0.45);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+.category-chip button {
+  background: transparent;
+  color: var(--muted);
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.category-chip button:hover {
+  background: var(--expense-soft);
+  color: var(--expense);
+  transform: scale(1.1);
+}
+
+.inline-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.inline-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+.form hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 24px 0 18px;
+}
+
+.danger-zone {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--expense-soft);
+  border: 1px solid rgba(239, 68, 68, 0.22);
+}
+
+.danger-zone-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--expense);
+  margin-bottom: 4px;
+}
+
+.danger-zone-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.danger-zone .btn-danger {
+  margin-top: 0;
+  width: 100%;
+}
+
+@media (max-width: 560px) {
+  .form {
+    padding: 20px 16px;
+  }
+}

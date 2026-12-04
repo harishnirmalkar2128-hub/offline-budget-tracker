@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget Tracker — Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge" aria-hidden="true">💰</span>
+      <span>Budget Tracker</span>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="index.html">Dashboard</a>
+      <a href="add-entry.html">Add Entry</a>
+      <a href="history.html">History</a>
+      <a href="compare.html">Compare</a>
+      <a href="settings.html" class="active">Settings</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h2>Settings</h2>
+        <p class="page-subtitle">Customize currency, appearance, budget limits, and categories</p>
+      </div>
+    </div>
+
+    <div class="form">
+      <div class="form-section">
+        <p class="form-section-title">Preferences &amp; Budget</p>
+
+        <div class="form-group">
+          <label for="currency">Currency Symbol</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon" aria-hidden="true">💱</span>
+            <input type="text" id="currency" maxlength="3" value="₹" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="theme">Appearance Theme</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon" aria-hidden="true">🌗</span>
+            <select id="theme">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="monthlyBudget">Monthly Budget Limit (₹)</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon" aria-hidden="true">🎯</span>
+            <input type="number" id="monthlyBudget" min="0" placeholder="30000" />
+          </div>
+        </div>
+
+        <button id="saveSettings" class="btn-primary">Save Settings</button>
+        <p id="saveMsg" class="status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="form-section">
+        <p class="form-section-title">Custom Categories</p>
+        <div id="categoryList" class="category-list"></div>
+        <div class="inline-form">
+          <input type="text" id="newCategory" placeholder="New category name" aria-label="New category name" />
+          <button id="addCategoryBtn" class="btn-secondary">+ Add</button>
+        </div>
+      </div>
+
+      <div class="danger-zone">
+        <p class="danger-zone-title">Danger Zone</p>
+        <p class="danger-zone-desc">Permanently erase all stored entries and custom preferences from this browser.</p>
+        <button id="resetData" class="btn-danger">⚠️ Reset All Data</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/export-import.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

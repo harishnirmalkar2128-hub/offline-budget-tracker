@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget Tracker — Add Entry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge" aria-hidden="true">💰</span>
+      <span>Budget Tracker</span>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="index.html">Dashboard</a>
+      <a href="add-entry.html" class="active">Add Entry</a>
+      <a href="history.html">History</a>
+      <a href="compare.html">Compare</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h2>Add New Entry</h2>
+        <p class="page-subtitle">Log an income or expense in seconds</p>
+      </div>
+    </div>
+
+    <form id="entryForm" class="form">
+      <div class="form-group">
+        <label for="type">Transaction Type</label>
+        <div class="input-icon-wrap">
+          <span class="input-icon" aria-hidden="true">🔀</span>
+          <select id="type" required>
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="amount">Amount (₹)</label>
+        <div class="input-icon-wrap">
+          <span class="input-icon" aria-hidden="true">💵</span>
+          <input type="number" id="amount" min="0" step="0.01" placeholder="0.00" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category</label>
+        <div class="input-icon-wrap">
+          <span class="input-icon" aria-hidden="true">🏷️</span>
+          <select id="category" required></select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="date">Date</label>
+        <div class="input-icon-wrap">
+          <span class="input-icon" aria-hidden="true">📅</span>
+          <input type="date" id="date" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="note">Note (optional)</label>
+        <div class="input-icon-wrap">
+          <span class="input-icon" aria-hidden="true">📝</span>
+          <input type="text" id="note" maxlength="100" placeholder="e.g. Groceries, Salary, Cab..." />
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary">Save Entry</button>
+      <p id="statusMsg" class="status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/add-entry.js"></script>
+</body>
+</html>

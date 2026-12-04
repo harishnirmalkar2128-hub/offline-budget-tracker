@@ -1,0 +1,278 @@
+/* ==========================================================================
+   Dashboard Styles (dashboard.css)
+   Summary Cards, Hero Glow & Recent Transactions
+   ========================================================================== */
+
+.dashboard-hero {
+  position: relative;
+  border-radius: var(--radius-lg);
+  padding: 4px 0 0;
+}
+
+.dashboard-hero::before {
+  content: '';
+  position: absolute;
+  inset: -24px -16px auto;
+  height: 220px;
+  background:
+    radial-gradient(circle at 18% 35%, rgba(59, 130, 246, 0.12), transparent 55%),
+    radial-gradient(circle at 82% 25%, rgba(139, 92, 246, 0.1), transparent 55%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+body.dark .dashboard-hero::before {
+  background:
+    radial-gradient(circle at 18% 35%, rgba(59, 130, 246, 0.18), transparent 55%),
+    radial-gradient(circle at 82% 25%, rgba(139, 92, 246, 0.16), transparent 55%);
+}
+
+/* Cards Grid: 1 col mobile -> 2 col tablet -> 4 col desktop */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+@media (min-width: 580px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+  padding: 20px 20px 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+  animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.card:nth-child(1) { animation-delay: 0.04s; }
+.card:nth-child(2) { animation-delay: 0.10s; }
+.card:nth-child(3) { animation-delay: 0.16s; }
+.card:nth-child(4) { animation-delay: 0.22s; }
+
+/* Corner gradient blob */
+.card::after {
+  content: '';
+  position: absolute;
+  top: -28px;
+  right: -28px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  opacity: 0.18;
+  pointer-events: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card:hover::after {
+  transform: scale(1.18);
+  opacity: 0.26;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.card h3 {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0;
+}
+
+.card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.card p {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.5vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin-top: 12px;
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+}
+
+/* Card Type Gradients & Accents */
+.card.income {
+  border-left-color: var(--income);
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.1) 0%, var(--card) 58%);
+}
+.card.income::after { background: radial-gradient(circle, var(--income), transparent 70%); }
+.card.income .card-icon { background: var(--income-soft); border-color: rgba(16, 185, 129, 0.22); }
+.card.income p { color: #059669; }
+body.dark .card.income p { color: #34d399; }
+
+.card.expense {
+  border-left-color: var(--expense);
+  background: linear-gradient(145deg, rgba(239, 68, 68, 0.1) 0%, var(--card) 58%);
+}
+.card.expense::after { background: radial-gradient(circle, var(--expense), transparent 70%); }
+.card.expense .card-icon { background: var(--expense-soft); border-color: rgba(239, 68, 68, 0.22); }
+.card.expense p { color: #dc2626; }
+body.dark .card.expense p { color: #f87171; }
+
+.card.savings {
+  border-left-color: var(--savings);
+  background: linear-gradient(145deg, rgba(139, 92, 246, 0.11) 0%, var(--card) 58%);
+}
+.card.savings::after { background: radial-gradient(circle, var(--savings), transparent 70%); }
+.card.savings .card-icon { background: var(--savings-soft); border-color: rgba(139, 92, 246, 0.24); }
+.card.savings p { color: #7c3aed; }
+body.dark .card.savings p { color: #a78bfa; }
+
+.card.budget {
+  border-left-color: var(--budget);
+  background: linear-gradient(145deg, rgba(245, 158, 11, 0.11) 0%, var(--card) 58%);
+}
+.card.budget::after { background: radial-gradient(circle, var(--budget), transparent 70%); }
+.card.budget .card-icon { background: var(--budget-soft); border-color: rgba(245, 158, 11, 0.25); }
+.card.budget p { color: #d97706; }
+body.dark .card.budget p { color: #fbbf24; }
+
+/* ==========================================================================
+   Recent Transactions Card
+   ========================================================================== */
+
+.recent {
+  background: var(--card);
+  padding: 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  margin-top: 24px;
+  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+.recent-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  gap: 12px;
+}
+
+.recent-header h3 {
+  margin-bottom: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.recent-link {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  transition: transform 0.18s ease, background-color 0.2s ease;
+}
+
+.recent-link:hover {
+  transform: translateX(2px);
+}
+
+.recent ul {
+  list-style: none;
+}
+
+.recent li {
+  padding: 12px 12px;
+  margin: 0 -12px;
+  border-bottom: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.94rem;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.recent li:hover {
+  background: var(--surface-hover);
+}
+
+.recent li:last-child {
+  border-bottom: none;
+}
+
+.recent li span {
+  color: var(--text);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.recent li strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-size: 0.98rem;
+}
+
+/* Friendly Empty State when #recentList has only the placeholder li */
+.recent li:only-child:not(:has(strong)) {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 16px;
+  margin: 0;
+  color: var(--muted);
+  background: var(--surface-subtle);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+}
+
+.recent li:only-child:not(:has(strong))::before {
+  content: '🧾';
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.recent-empty-cta {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+}

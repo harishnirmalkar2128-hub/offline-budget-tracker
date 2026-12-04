@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget Tracker — History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/charts.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge" aria-hidden="true">💰</span>
+      <span>Budget Tracker</span>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="index.html">Dashboard</a>
+      <a href="add-entry.html">Add Entry</a>
+      <a href="history.html" class="active">History</a>
+      <a href="compare.html">Compare</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h2>Transaction History</h2>
+        <p class="page-subtitle">Filter, inspect, export, or restore your ledger</p>
+      </div>
+    </div>
+
+    <div class="filters">
+      <input type="month" id="filterMonth" aria-label="Filter by month" />
+      <select id="filterType" aria-label="Filter by type">
+        <option value="all">All Types</option>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+      <button id="clearFilters" class="btn-secondary">Clear</button>
+      <div class="filters-actions">
+        <button id="exportBtn" class="btn-secondary">Export JSON</button>
+        <label class="import-label">
+          Import JSON
+          <input type="file" id="importInput" accept=".json" hidden />
+        </label>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Note</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <a href="add-entry.html" class="fab" title="Add Entry" aria-label="Add Entry">+</a>
+
+  <script>
+    // Enhance empty table state without altering js/history.js
+    document.addEventListener('DOMContentLoaded', () => {
+      const tbody = document.getElementById('historyBody');
+      if (!tbody) return;
+      const enhanceEmpty = () => {
+        const emptyCell = tbody.querySelector('td[colspan="6"]');
+        if (emptyCell && !emptyCell.querySelector('.empty-state-box')) {
+          emptyCell.innerHTML = `
+            <div class="empty-state-box">
+              <span class="empty-state-icon" aria-hidden="true">📂</span>
+              <p class="empty-state-title">No transactions found</p>
+              <p class="empty-state-text">Try adjusting your filters or record a new income/expense entry.</p>
+              <a href="add-entry.html" class="btn-primary empty-state-cta">+ Add Entry</a>
+            </div>
+          `;
+        }
+      };
+      new MutationObserver(enhanceEmpty).observe(tbody, { childList: true });
+      enhanceEmpty();
+    });
+  </script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/export-import.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>

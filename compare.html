@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget Tracker — Compare Months</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/charts.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge" aria-hidden="true">💰</span>
+      <span>Budget Tracker</span>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="index.html">Dashboard</a>
+      <a href="add-entry.html">Add Entry</a>
+      <a href="history.html">History</a>
+      <a href="compare.html" class="active">Compare</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h2>Month Comparison</h2>
+        <p class="page-subtitle">Spot spending shifts across any two months</p>
+      </div>
+    </div>
+
+    <div class="compare-picker">
+      <div>
+        <label for="currentMonth">This Month</label>
+        <input type="month" id="currentMonth" />
+      </div>
+      <div>
+        <label for="previousMonth">Previous Month</label>
+        <input type="month" id="previousMonth" />
+      </div>
+      <button id="compareBtn" class="btn-primary">Compare Months</button>
+    </div>
+
+    <section id="summaryBox" class="summary-box hidden"></section>
+
+    <section class="charts-grid">
+      <div class="chart-box">
+        <div class="chart-header">
+          <h3>Category Comparison</h3>
+          <span class="chart-tag">Grouped View</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="compareBar"></canvas>
+          <div id="compareEmpty" class="chart-empty">
+            <span class="chart-empty-icon" aria-hidden="true">⚖️</span>
+            <p class="chart-empty-title">Ready to compare</p>
+            <p class="chart-empty-sub">Pick two months above and click Compare Months to inspect category differences.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script>
+    // UI-only Chart.js polish & empty-state handling (leaves js/compare.js untouched)
+    (function () {
+      if (typeof Chart !== 'undefined') {
+        Chart.defaults.font.family = "'Inter', system-ui, -apple-system, sans-serif";
+        Chart.defaults.font.size = 12;
+        Chart.defaults.elements.bar.borderRadius = 8;
+        Chart.defaults.elements.bar.borderSkipped = false;
+        Chart.defaults.plugins.legend.labels.usePointStyle = true;
+        Chart.defaults.plugins.legend.labels.pointStyle = 'circle';
+        Chart.defaults.plugins.legend.labels.padding = 16;
+
+        Chart.register({
+          id: 'compareChartPolish',
+          beforeInit(chart) {
+            const isDark = document.body.classList.contains('dark');
+            const tickColor = isDark ? '#94a3b8' : '#64748b';
+            const gridColor = isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(15, 23, 42, 0.06)';
+            Chart.defaults.color = tickColor;
+            if (chart.options && chart.options.plugins && chart.options.plugins.legend) {
+              chart.options.plugins.legend.labels = Object.assign({}, chart.options.plugins.legend.labels, { color: tickColor });
+            }
+            if (chart.options && chart.options.scales) {
+              if (chart.options.scales.x) {
+                chart.options.scales.x.grid = Object.assign({}, chart.options.scales.x.grid, { display: false });
+                chart.options.scales.x.border = Object.assign({}, chart.options.scales.x.border, { display: false });
+                chart.options.scales.x.ticks = Object.assign({}, chart.options.scales.x.ticks, { color: tickColor });
+              }
+              if (chart.options.scales.y) {
+                chart.options.scales.y.grid = Object.assign({}, chart.options.scales.y.grid, { color: gridColor });
+                chart.options.scales.y.border = Object.assign({}, chart.options.scales.y.border, { display: false });
+                chart.options.scales.y.ticks = Object.assign({}, chart.options.scales.y.ticks, { color: tickColor });
+              }
+            }
+          },
+          afterUpdate(chart) {
+            if (chart.canvas.id === 'compareBar') {
+              const labels = chart.data.labels || [];
+              const emptyEl = document.getElementById('compareEmpty');
+              if (emptyEl) {
+                emptyEl.classList.toggle('hidden', labels.length > 0);
+                if (labels.length === 0) {
+                  const title = emptyEl.querySelector('.chart-empty-title');
+                  const sub = emptyEl.querySelector('.chart-empty-sub');
+                  if (title) title.textContent = 'No expense entries found';
+                  if (sub) sub.textContent = 'No expenses were recorded for either selected month.';
+                }
+              }
+            }
+          }
+        });
+      }
+    })();
+  </script>
+  <script src="js/compare.js"></script>
+</body>
+</html>

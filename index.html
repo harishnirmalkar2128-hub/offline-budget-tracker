@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget Tracker — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/charts.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge" aria-hidden="true">💰</span>
+      <span>Budget Tracker</span>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="index.html" class="active">Dashboard</a>
+      <a href="add-entry.html">Add Entry</a>
+      <a href="history.html">History</a>
+      <a href="compare.html">Compare</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="dashboard-hero">
+      <div class="page-header">
+        <div>
+          <h2>Financial Overview</h2>
+          <p class="page-subtitle">Track cash flow, category spend, and monthly budget health</p>
+        </div>
+        <div class="month-selector">
+          <label for="monthPicker">Month:</label>
+          <input type="month" id="monthPicker" />
+        </div>
+      </div>
+
+      <section class="cards">
+        <div class="card income">
+          <div class="card-top">
+            <h3>Income</h3>
+            <span class="card-icon" aria-hidden="true">💰</span>
+          </div>
+          <p id="totalIncome">₹0</p>
+        </div>
+        <div class="card expense">
+          <div class="card-top">
+            <h3>Expense</h3>
+            <span class="card-icon" aria-hidden="true">💸</span>
+          </div>
+          <p id="totalExpense">₹0</p>
+        </div>
+        <div class="card savings">
+          <div class="card-top">
+            <h3>Savings</h3>
+            <span class="card-icon" aria-hidden="true">🏦</span>
+          </div>
+          <p id="totalSavings">₹0</p>
+        </div>
+        <div class="card budget">
+          <div class="card-top">
+            <h3>Budget Used</h3>
+            <span class="card-icon" aria-hidden="true">🎯</span>
+          </div>
+          <p id="budgetUsed">0%</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="charts-grid">
+      <div class="chart-box">
+        <div class="chart-header">
+          <h3>Category-wise Expenses</h3>
+          <span class="chart-tag">Breakdown</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="pieChart"></canvas>
+          <div id="pieEmpty" class="chart-empty hidden">
+            <span class="chart-empty-icon" aria-hidden="true">🍩</span>
+            <p class="chart-empty-title">No expenses this month</p>
+            <p class="chart-empty-sub">Add an expense entry to visualize your spending mix.</p>
+            <a href="add-entry.html" class="btn-primary">+ Add Entry</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <div class="chart-header">
+          <h3>Income vs Expense (Last 6 Months)</h3>
+          <span class="chart-tag">6M Trend</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="barChart"></canvas>
+          <div id="barEmpty" class="chart-empty hidden">
+            <span class="chart-empty-icon" aria-hidden="true">📊</span>
+            <p class="chart-empty-title">No cash-flow history yet</p>
+            <p class="chart-empty-sub">Record your first income or expense to unlock the 6-month trend.</p>
+            <a href="add-entry.html" class="btn-primary">+ Add Entry</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="recent">
+      <div class="recent-header">
+        <h3>Recent Transactions</h3>
+        <a href="history.html" class="recent-link">View All →</a>
+      </div>
+      <ul id="recentList"></ul>
+      <div id="recentEmptyCta" class="recent-empty-cta hidden">
+        <a href="add-entry.html" class="btn-primary">+ Add Your First Transaction</a>
+      </div>
+    </section>
+  </main>
+
+  <a href="add-entry.html" class="fab" title="Add Entry" aria-label="Add Entry">+</a>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script>
+    // UI-only Chart.js polish & empty-state/count-up hooks (leaves js/ untouched)
+    (function () {
+      if (typeof Chart !== 'undefined') {
+        Chart.defaults.font.family = "'Inter', system-ui, -apple-system, sans-serif";
+        Chart.defaults.font.size = 12;
+        Chart.defaults.elements.bar.borderRadius = 8;
+        Chart.defaults.elements.bar.borderSkipped = false;
+        if (Chart.overrides && Chart.overrides.doughnut) {
+          Chart.overrides.doughnut.cutout = '65%';
+        }
+        Chart.defaults.plugins.legend.labels.usePointStyle = true;
+        Chart.defaults.plugins.legend.labels.pointStyle = 'circle';
+        Chart.defaults.plugins.legend.labels.padding = 16;
+
+        Chart.register({
+          id: 'fintechChartPolish',
+          beforeInit(chart) {
+            const isDark = document.body.classList.contains('dark');
+            const tickColor = isDark ? '#94a3b8' : '#64748b';
+            const gridColor = isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(15, 23, 42, 0.06)';
+            Chart.defaults.color = tickColor;
+            if (chart.options && chart.options.plugins && chart.options.plugins.legend) {
+              chart.options.plugins.legend.labels = Object.assign({}, chart.options.plugins.legend.labels, { color: tickColor });
+            }
+            if (chart.options && chart.options.scales) {
+              if (chart.options.scales.x) {
+                chart.options.scales.x.grid = Object.assign({}, chart.options.scales.x.grid, { display: false });
+                chart.options.scales.x.border = Object.assign({}, chart.options.scales.x.border, { display: false });
+                chart.options.scales.x.ticks = Object.assign({}, chart.options.scales.x.ticks, { color: tickColor });
+              }
+              if (chart.options.scales.y) {
+                chart.options.scales.y.grid = Object.assign({}, chart.options.scales.y.grid, { color: gridColor });
+                chart.options.scales.y.border = Object.assign({}, chart.options.scales.y.border, { display: false });
+                chart.options.scales.y.ticks = Object.assign({}, chart.options.scales.y.ticks, { color: tickColor });
+              }
+            }
+          },
+          afterLayout(chart) {
+            if (chart.canvas.id === 'barChart' && chart.chartArea) {
+              const { ctx, chartArea } = chart;
+              const incomeGrad = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
+              incomeGrad.addColorStop(0, '#10b981');
+              incomeGrad.addColorStop(1, 'rgba(16, 185, 129, 0.45)');
+
+              const expenseGrad = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
+              expenseGrad.addColorStop(0, '#ef4444');
+              expenseGrad.addColorStop(1, 'rgba(239, 68, 68, 0.45)');
+
+              if (chart.data.datasets[0]) chart.data.datasets[0].backgroundColor = incomeGrad;
+              if (chart.data.datasets[1]) chart.data.datasets[1].backgroundColor = expenseGrad;
+            }
+          },
+          afterUpdate(chart) {
+            if (chart.canvas.id === 'pieChart') {
+              const labels = chart.data.labels || [];
+              const isEmpty = labels.length === 1 && labels[0] === 'No data';
+              const emptyEl = document.getElementById('pieEmpty');
+              if (emptyEl) emptyEl.classList.toggle('hidden', !isEmpty);
+            }
+            if (chart.canvas.id === 'barChart') {
+              const datasets = chart.data.datasets || [];
+              const isEmpty = !datasets.some(ds => (ds.data || []).some(v => Number(v) > 0));
+              const emptyEl = document.getElementById('barEmpty');
+              if (emptyEl) emptyEl.classList.toggle('hidden', !isEmpty);
+            }
+          },
+          afterDatasetsDraw(chart) {
+            if (chart.canvas.id !== 'pieChart') return;
+            const labels = chart.data.labels || [];
+            if (labels.length === 1 && labels[0] === 'No data') return;
+            const meta = chart.getDatasetMeta(0);
+            if (!meta || !meta.data || !meta.data.length) return;
+
+            const total = (chart.data.datasets[0].data || []).reduce((a, b) => a + Number(b || 0), 0);
+            const settings = typeof Storage !== 'undefined' ? Storage.getSettings() : { currency: '₹' };
+            const formatted = typeof Utils !== 'undefined'
+              ? Utils.formatCurrency(total, settings.currency)
+              : String(total);
+
+            const { x, y } = meta.data[0];
+            const ctx = chart.ctx;
+            const isDark = document.body.classList.contains('dark');
+
+            ctx.save();
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
+            ctx.font = '600 11px Inter, system-ui, sans-serif';
+            ctx.fillText('TOTAL SPENT', x, y - 10);
+            ctx.fillStyle = isDark ? '#f1f5f9' : '#0f172a';
+            ctx.font = '800 17px "Plus Jakarta Sans", Inter, system-ui, sans-serif';
+            ctx.fillText(formatted, x, y + 10);
+            ctx.restore();
+          }
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const recentList = document.getElementById('recentList');
+        const emptyCta = document.getElementById('recentEmptyCta');
+        if (recentList && emptyCta) {
+          const syncRecent = () => {
+            const hasEntries = recentList.querySelectorAll('li strong').length > 0;
+            emptyCta.classList.toggle('hidden', hasEntries);
+          };
+          new MutationObserver(syncRecent).observe(recentList, { childList: true });
+          syncRecent();
+        }
+      });
+    })();
+  </script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
