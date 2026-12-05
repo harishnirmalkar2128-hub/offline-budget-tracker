@@ -138,11 +138,3 @@ cd budget-tracker
 ```
 ⭐ Show Your Support
 If this project helped you or inspired you, give it a ⭐ on GitHub — it means a lot!
-
-
-
-<div align="center">
-Built with ❤️ for people who want to own their data.
-⬆ Back to Top
-
-</div> ```
