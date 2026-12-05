@@ -119,14 +119,6 @@ _Filterable table with export/import_
 ![Compare](screenshots/compare.png)
 _Month-over-month comparison with bar chart_
 
-### Recurring
-![Recurring](screenshots/recurring.png)
-_Auto-add rules + budget alerts_
-
-### Dark Mode
-![Dark Mode](screenshots/dark-mode.png)
-_Full dark theme support_
-
 ---
 
 ## 🎮 Demo
