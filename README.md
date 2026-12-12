@@ -118,5 +118,12 @@ cd budget-tracker
 ```
 (Double-click index.html, or right-click → Open with your browser)
 
-⭐ Show Your Support
-If this project helped you or inspired you, give it a ⭐ on GitHub — it means a lot!
+⭐**Show Your Support**
+-If this project helped you or inspired you, give it a ⭐ on GitHub — it means a lot!
+
+# 👨‍💻 Author
+
+* **Name:** Harish Nirmalkar
+* **Course:** Master of Computer Applications (MCA)
+* **GitHub:** [@harishnirmalkar2128-hub](https://github.com/harishnirmalkar2128-hub)
+* **LinkedIn:** [Harish Nirmalkar](https://www.linkedin.com/in/harish-nirmalkar2128/)
