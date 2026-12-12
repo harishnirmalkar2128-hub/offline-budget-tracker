@@ -81,34 +81,42 @@ Frameworks like React/Vue add build steps, dependencies, and complexity. For a p
 ---
 
 ## 📸 Screenshots
-> 
+
 ### Dashboard
-![Dashboard](screenshots/dashboard.png)
-_Summary cards + pie chart + recent transactions_
+<img src="screenshots/dashboard.png" alt="Dashboard" width="650">
+<br>
+<em>Summary cards + pie chart + recent transactions</em>
 
 ### Add Entry
-![Add Entry](screenshots/add-entry.png)
-_Clean form with category selection_
+<img src="screenshots/add-entry.png" alt="Add Entry" width="650">
+<br>
+<em>Clean form with category selection</em>
 
 ### History
-![History](screenshots/history.png)
-_Filterable table with export/import_
+<img src="screenshots/history.png" alt="History" width="650">
+<br>
+<em>Filterable table with export/import</em>
 
 ### Compare
-![Compare](screenshots/compare.png)
-_Month-over-month comparison with bar chart_
+<img src="screenshots/compare.png" alt="Compare" width="650">
+<br>
+<em>Month-over-month comparison with bar chart</em>
 
 ---
-Run locally — it's literally 2 steps:
 
-# 1. Clone the repo
+## 🚀 Run Locally
+Run locally — it's literally **2 steps**:
+
+**1. Clone the repo**
 ```bash
-git clone https://github.com/yourusername/budget-tracker.git
-```
-# 2. Open in browser
-cd budget-tracker
-# Double-click index.html (or right-click → open with browser)
+git clone https://github.com/harishnirmalkar2128-hub/budget-tracker.git
 
 ```
+2. Open in browser
+```bash
+cd budget-tracker
+```
+(Double-click index.html, or right-click → Open with your browser)
+
 ⭐ Show Your Support
 If this project helped you or inspired you, give it a ⭐ on GitHub — it means a lot!
