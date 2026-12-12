@@ -9,25 +9,6 @@
 ![No Backend](https://img.shields.io/badge/backend-none-lightgrey)
 
 ---
-
-## 📖 Table of Contents
-
-- [About The Project](#-about-the-project)
-- [Features](#-features)
-- [Tech Stack](#-tech-stack)
-- [Screenshots](#-screenshots)
-- [Demo](#-demo)
-- [Getting Started](#-getting-started)
-- [Project Structure](#-project-structure)
-- [How It Works](#-how-it-works)
-- [Data & Privacy](#-data--privacy)
-- [Roadmap](#-roadmap)
-- [Contributing](#-contributing)
-- [License](#-license)
-- [Author](#-author)
-
----
-
 ## 🎯 About The Project
 
 **Budget Tracker** is a lightweight, privacy-focused personal finance tool built for people who want to track their monthly expenses without sharing data with any third-party service.
@@ -100,8 +81,6 @@ Frameworks like React/Vue add build steps, dependencies, and complexity. For a p
 ---
 
 ## 📸 Screenshots
-
-> _Add your own screenshots here after running the app._
 > 
 ### Dashboard
 ![Dashboard](screenshots/dashboard.png)
@@ -120,17 +99,12 @@ _Filterable table with export/import_
 _Month-over-month comparison with bar chart_
 
 ---
+Run locally — it's literally 2 steps:
 
-## 🎮 Demo
-
-**Try it live:** _(Add your GitHub Pages link here after deploying)_
-
-Or run locally — it's literally 2 steps:
-
-```bash
 # 1. Clone the repo
+```bash
 git clone https://github.com/yourusername/budget-tracker.git
-
+```
 # 2. Open in browser
 cd budget-tracker
 # Double-click index.html (or right-click → open with browser)
